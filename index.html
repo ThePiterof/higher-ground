@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Higher Ground</title>
+<meta name="claude:search" content="Higher Ground, a first-person 3D parkour game played in the browser with keyboard and mouse. The player sprints, vaults, climbs, wall-runs, slides and rolls across city rooftops at sunset, racing a clock through checkpoints to a helipad. Realistic golden-hour look; similar in spirit to Mirror's Edge free running.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+
+<div id="hud" hidden>
+  <div class="clock"><output id="time">0:00.00</output><span id="split"></span><i id="pace"><b></b></i></div>
+  <div id="marker"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 1l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3"/></svg><span></span></div>
+  <p id="note" role="status"></p>
+  <p id="hint"></p>
+</div>
+
+<main id="menu">
+  <section id="home">
+    <h1>Higher Ground</h1>
+    <p class="lead" id="lead">One route over the rooftops, from the brickworks to the helipad. Keep moving and you keep your speed.</p>
+    <div id="load"><i><b></b></i><span>Starting up</span></div>
+    <div class="row" id="go" hidden><button class="main" id="play">Run</button><button id="again" hidden>Restart from the top</button><button id="openset">Settings</button></div>
+    <p id="bestline"></p>
+    <p id="touch" hidden>This one needs a keyboard and mouse. Open it on a computer to play.</p>
+    <dl id="keys">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run. Speed builds as you go</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Jump, vault, climb, leap off a wall</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>Slide, or roll as you land</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Back to the last checkpoint</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div>
+    </dl>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="donehead">Finished</h1>
+    <p class="big" id="donetime"></p>
+    <p class="lead" id="doneline"></p>
+    <div class="row"><button class="main" id="rerun">Run it again</button><button id="tohome">Back to menu</button></div>
+    <div id="splits"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h1>Settings</h1>
+    <label>Mouse speed <input id="sens" type="range" min="0.2" max="3" step="0.05"><output></output></label>
+    <label>Field of view <input id="fov" type="range" min="60" max="95" step="1"><output></output></label>
+    <label>Sound <input id="vol" type="range" min="0" max="1" step="0.05"><output></output></label>
+    <label>Graphics <select id="gfx"><option value="auto">Match my computer</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+    <label class="check"><input id="calm" type="checkbox"> Calmer camera (less shake, no head-over-heels rolls)</label>
+    <label class="check"><input id="invert" type="checkbox"> Invert vertical look</label>
+    <div class="row"><button class="main" id="closeset">Done</button></div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
